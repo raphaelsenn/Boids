@@ -6,6 +6,9 @@
 // This implementation is based on the implemention from this post:
 // https://vanhunteradams.com/Pico/Animal_Movement/Boids-algorithm.html
 
+#define WIDTH 512
+#define HEIGHT 512
+
 #define NUM_BOIDS 100          // Number of boids in simulation
 
 #define V_MAX 6.0f              // Maximum velocity of a boid

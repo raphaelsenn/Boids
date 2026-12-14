@@ -28,11 +28,12 @@ typedef struct {
 
 // "Constructor" and "destructor"
 Boid* init_boid(f32 x, f32 y, f32 radius);
+void init_existing_boid(Boid* boid, f32 x, f32 y, f32 radius);
 void destroy_boid(Boid* boid);
 
 void update_boid(Boid* boid);
 void update_position_boid(Boid* boid);
-void update_neighbors_boid(Boid* boid);
+void update_neighbours_boid(Boid* boid);
 void update_separation_boid(Boid* boid, f32 avoid_factor);
 void update_alignment_boid(Boid* boid, f32 matching_factor);
 void update_cohesion_boid(Boid* boid, f32 centering_factor);
