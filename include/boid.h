@@ -8,9 +8,11 @@
 #include <stdbool.h>
 
 // Samples of a uniform distribution over x ~ U[0, 1]
+// https://en.wikipedia.org/wiki/Continuous_uniform_distribution
 #define UNIFORM() (f32)rand() / (f32)RAND_MAX
 
 // Samples of a uniform distribution over x ~ U[a, b], where a < b
+// https://en.wikipedia.org/wiki/Continuous_uniform_distribution
 #define UNIFORM_AB(a, b) UNIFORM() * (f32)(b - a) + (f32)a
 
 // Simple struct describing a single boid.
@@ -18,7 +20,7 @@ typedef struct {
     Vector2 position;
     Vector2 velocity;
     f32 radius;
-    f32 neighbors;
+    f32 neighbours;
 
     Vector2 close_to_others;
     Vector2 pos_avg, vel_avg, neighbour_avg;
