@@ -9,7 +9,7 @@
 #define WIDTH 512
 #define HEIGHT 512
 
-#define NUM_BOIDS 100          // Number of boids in simulation
+#define NUM_BOIDS 1000          // Number of boids in simulation
 
 #define V_MAX 6.0f              // Maximum velocity of a boid
 #define V_MIN 3.0f              // Minimum velocity of a boid

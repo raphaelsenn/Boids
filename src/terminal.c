@@ -32,7 +32,7 @@ void destroy_terminal() {
 
 void terminal_draw_pixel(int row, int col, int color) {
   attron(COLOR_PAIR(color)); 
-  mvprintw(row, 2 * col, "  ");
+  mvprintw(row, 2 * col, "*");
   attroff(COLOR_PAIR(color)); 
 }
 
@@ -41,6 +41,10 @@ void terminal_draw_text(int row, int col, int color, const char* text) {
   mvprintw(row, col, "%s", text);
   attroff(COLOR_PAIR(color));
 }
+
+void terminal_background(Game* game) {
+}
+
 
 void terminal_draw_game(Game* game) {
   erase();

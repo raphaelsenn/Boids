@@ -6,7 +6,7 @@
 Game* init_game(int rows, int cols) {
   Game* game = (Game*)malloc(sizeof(Game));
   game->boids = init_boids(NUM_BOIDS, 1.0f);
-  game->is_paused=true;
+  game->is_paused=false;
   game->is_running=true; 
   return game;
 }
@@ -40,6 +40,6 @@ void game_apply_command(Game* game, Command cmd) {
 
 void game_update(Game* game) {
   update_boids(game->boids);
-  float sleep_time = 100000.0f;
+  float sleep_time = 10000.0f;
   usleep(sleep_time);
 }
