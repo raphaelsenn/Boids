@@ -1,6 +1,7 @@
 #ifndef BOID_H_
 #define BOID_H_
 
+#include "./vector2.h"
 #include "./types.h"
 
 #include <stdlib.h>
@@ -19,8 +20,8 @@ typedef struct {
     f32 radius;
     f32 neighbors;
 
-    Vector2 closeToOthers;
-    Vector2 posAvg, velAvg, neighborAvg;
+    Vector2 close_to_others;
+    Vector2 pos_avg, vel_avg, neighbour_avg;
 } Boid;
 
 // "Constructor" and "destructor"
@@ -49,6 +50,6 @@ typedef struct {
     bool is_protected_length;
 } BoolStruct;
 
-BoolStruct CheckLengths(Boid* boid, Boid* other);
+BoolStruct check_lengths(Boid* boid, Boid* other);
 
 #endif // BOID_H_
