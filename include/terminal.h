@@ -3,6 +3,9 @@
 
 #include "./game.h"
 
+// This terminal manager is based on my game of life terminal manager:
+// https://github.com/raphaelsenn/GameOfLife
+
 // Start ncurses and initalizes some colors.
 void init_terminal();
 

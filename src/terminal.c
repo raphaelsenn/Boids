@@ -17,11 +17,8 @@ void init_terminal() {
   // Read more about colors here:
   // https://www.linuxjournal.com/content/about-ncurses-colors-0
   start_color();
-  // Dead cell color
   init_pair(1, COLOR_BLACK, COLOR_BLACK);
-  // Living cell color
-  init_pair(2, COLOR_WHITE, COLOR_WHITE);
-  // Text color 
+  init_pair(2, COLOR_WHITE, COLOR_BLACK);
   init_pair(3, COLOR_GREEN, COLOR_BLACK);
 }
 

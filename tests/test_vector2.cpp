@@ -1,5 +1,9 @@
 #include <gtest/gtest.h>
 
+// Flollowing this blog post: 
+// Unit testing C code with gtest
+// https://notes.eatonphil.com/unit-testing-c-code-with-gtest.html
+
 extern "C" {
 #include "vector2.h"
 }

@@ -16,7 +16,7 @@
 
 #define SPWAN_OFFSET 100.0f     // Spawn offset around center
 
-#define VISUAL_RANGE 40.0f      // Neighbor detection radius (alignment and cohesion)
+#define VISUAL_RANGE 20.0f      // Neighbor detection radius (alignment and cohesion)
 #define PROTECTED_RANGE 4.0f    // Short range radius (avoid collision)
 
 // Boid behavior factors

@@ -1,8 +1,6 @@
 #include "../include/boids.h"
 #include "../include/boid.h"
 #include "../include/config.h"
-#include <stdio.h>
-
 
 Boids* init_boids(u32 num_boids, f32 radius) {
     Boids* boids = (Boids*)malloc(sizeof(Boids));
@@ -27,7 +25,7 @@ void destroy_boids(Boids* boids) {
 void update_boids(Boids* boids) {
     if (!boids) return;
 
-    // Reset neighbor stats in O(n)
+    // Reset neighbour stats in O(n)
     for (u32 i = 0; i < boids->num_boids; i++) {
         reset_avgs_boid(&boids->boids[i]);
     }
