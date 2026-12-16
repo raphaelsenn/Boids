@@ -1,7 +1,7 @@
 #include "../include/terminal.h"
 #include "../include/config.h"
-#include <stdio.h>
 #include <ncurses.h>
+#include <math.h>
 
 void init_terminal() {
   // Starting ncurses
@@ -20,6 +20,9 @@ void init_terminal() {
   init_pair(1, COLOR_BLACK, COLOR_BLACK);
   init_pair(2, COLOR_WHITE, COLOR_BLACK);
   init_pair(3, COLOR_GREEN, COLOR_BLACK);
+
+  // Set background
+  bkgdset('.' | COLOR_PAIR(1));
 }
 
 void destroy_terminal() {
@@ -39,9 +42,11 @@ void terminal_draw_text(int row, int col, int color, const char* text) {
   attroff(COLOR_PAIR(color));
 }
 
-void terminal_background(Game* game) {
+void terminal_draw_char(int row, int col, int color, char symbol) {
+  attron(COLOR_PAIR(color));
+  mvaddch(row, col, symbol);
+  attroff(COLOR_PAIR(color));
 }
-
 
 void terminal_draw_game(Game* game) {
   erase();
@@ -49,7 +54,14 @@ void terminal_draw_game(Game* game) {
     Boid* boid = &game->boids->boids[i];
     int row = boid->position.y * terminal_rows() / HEIGHT;
     int col = boid->position.x * terminal_cols() / WIDTH;
-    terminal_draw_pixel(row, col, 2);
+
+    char symbol;
+    if (fabsf(boid->velocity.x) > fabsf(boid->velocity.y)) {
+      symbol = boid->velocity.x > 0 ? '>' : '<';
+    } else {
+      symbol = boid->velocity.y > 0 ? 'v' : '^';
+    }
+    terminal_draw_char(row, 2 * col, 2, symbol); 
   }
   refresh();
 }

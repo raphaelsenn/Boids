@@ -10,7 +10,7 @@ typedef struct {
     Boid* boids;
 } Boids;
 
-Boids* init_boids(u32 num_boids, f32 radius);
+Boids* init_boids(u32 num_boids);
 void destroy_boids(Boids* boids);
 
 void update_boids(Boids* boids);

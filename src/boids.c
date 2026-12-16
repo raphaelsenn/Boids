@@ -2,7 +2,7 @@
 #include "../include/boid.h"
 #include "../include/config.h"
 
-Boids* init_boids(u32 num_boids, f32 radius) {
+Boids* init_boids(u32 num_boids) {
     Boids* boids = (Boids*)malloc(sizeof(Boids));
     boids->boids = (Boid*)malloc(num_boids * sizeof(Boid));
     boids->num_boids = num_boids;
@@ -10,7 +10,7 @@ Boids* init_boids(u32 num_boids, f32 radius) {
     for (u32 b = 0; b < boids->num_boids; b++) {
         f32 x = (f32)((WIDTH / 2)) + UNIFORM_AB(-SPWAN_OFFSET, SPWAN_OFFSET);
         f32 y = (f32)((HEIGHT / 2)) + UNIFORM_AB(-SPWAN_OFFSET, SPWAN_OFFSET);
-        init_existing_boid(&boids->boids[b], x, y, radius);
+        init_existing_boid(&boids->boids[b], x, y);
     }
     
     return boids;

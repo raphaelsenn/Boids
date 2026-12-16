@@ -5,18 +5,17 @@
 
 Boid* init_boid(f32 x, f32 y, f32 radius) {
   Boid* boid = (Boid*)malloc(sizeof(Boid));
-  init_existing_boid(boid, x, y, radius);
+  init_existing_boid(boid, x, y);
   return boid;
 }
 
-void init_existing_boid(Boid* boid, f32 x, f32 y, f32 radius) {
+void init_existing_boid(Boid* boid, f32 x, f32 y) {
   if (!boid) return;
 
   f32 angle = UNIFORM_AB(0, 2 * (f32)M_PI);
   f32 speed = UNIFORM_AB(V_MIN, V_MAX);
   boid->position = (Vector2){x, y};
   boid->velocity = (Vector2){cosf(angle) * speed, sinf(angle) * speed};
-  boid->radius = radius;
   reset_avgs_boid(boid);
 }
 

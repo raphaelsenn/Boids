@@ -3,7 +3,7 @@
 
 #include "./game.h"
 
-// This terminal manager is based on my game of life terminal manager:
+// This terminal manager is based on my GameOfLife terminal manager:
 // https://github.com/raphaelsenn/GameOfLife
 
 // Start ncurses and initalizes some colors.
@@ -15,7 +15,6 @@ void destroy_terminal();
 // Drawing onto the terminal.
 void terminal_draw_pixel(int row, int col, int color);
 void terminal_draw_text(int row, int col, int color, const char* text);
-void terminal_draw_game_stats(Game* game);
 void terminal_draw_game(Game* game);
 
 // Reading keyboard input.

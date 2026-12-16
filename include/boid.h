@@ -19,7 +19,6 @@
 typedef struct {
     Vector2 position;
     Vector2 velocity;
-    f32 radius;
     f32 neighbours;
 
     Vector2 close_to_others;
@@ -28,7 +27,7 @@ typedef struct {
 
 // "Constructor" and "destructor"
 Boid* init_boid(f32 x, f32 y, f32 radius);
-void init_existing_boid(Boid* boid, f32 x, f32 y, f32 radius);
+void init_existing_boid(Boid* boid, f32 x, f32 y);
 void destroy_boid(Boid* boid);
 
 void update_boid(Boid* boid);
