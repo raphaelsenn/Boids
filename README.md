@@ -1,6 +1,6 @@
 # Boids
 
-![Game of Life demo](assets/gameoflife.gif)
+![Game of Life demo](assets/boids.gif)
 
 #### Read more here: [https://en.wikipedia.org/wiki/Boids](https://en.wikipedia.org/wiki/Boids)
 
