@@ -9,13 +9,10 @@ extern "C" {
 }
 
 TEST(BoidTest, InitializesPositionAndRadius) {
-    Boid* boid = init_boid(1, -1, 2);
-    ASSERT_NE(nullptr, boid);
-    EXPECT_FLOAT_EQ(1, boid->position.x);
-    EXPECT_FLOAT_EQ(-1, boid->position.y);
-    EXPECT_FLOAT_EQ(2, boid->radius);
-    EXPECT_FLOAT_EQ(0, boid->neighbours);
-    destroy_boid(boid);
+    Boid boid = init_boid(1, -1);
+    EXPECT_FLOAT_EQ(1, boid.position.x);
+    EXPECT_FLOAT_EQ(-1, boid.position.y);
+    EXPECT_FLOAT_EQ(0, boid.neighbours);
 }
 
 TEST(BoidTest, UpdatesPositionByVelocity) {

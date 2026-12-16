@@ -26,10 +26,11 @@ typedef struct {
 } Boid;
 
 // "Constructor" and "destructor"
-Boid* init_boid(f32 x, f32 y, f32 radius);
-void init_existing_boid(Boid* boid, f32 x, f32 y);
+Boid init_boid(f32 x, f32 y);
 void destroy_boid(Boid* boid);
 
+// The entire boid update logic is based on this blog post:
+// https://vanhunteradams.com/Pico/Animal_Movement/Boids-algorithm.html
 void update_boid(Boid* boid);
 void update_position_boid(Boid* boid);
 void update_neighbours_boid(Boid* boid);

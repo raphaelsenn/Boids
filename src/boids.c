@@ -10,7 +10,7 @@ Boids* init_boids(u32 num_boids) {
     for (u32 b = 0; b < boids->num_boids; b++) {
         f32 x = (f32)((WIDTH / 2)) + UNIFORM_AB(-SPWAN_OFFSET, SPWAN_OFFSET);
         f32 y = (f32)((HEIGHT / 2)) + UNIFORM_AB(-SPWAN_OFFSET, SPWAN_OFFSET);
-        init_existing_boid(&boids->boids[b], x, y);
+        boids->boids[b] = init_boid(x, y);
     }
     
     return boids;

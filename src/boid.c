@@ -3,20 +3,14 @@
 #include "../include/config.h"
 #include <math.h>
 
-Boid* init_boid(f32 x, f32 y, f32 radius) {
-  Boid* boid = (Boid*)malloc(sizeof(Boid));
-  init_existing_boid(boid, x, y);
-  return boid;
-}
-
-void init_existing_boid(Boid* boid, f32 x, f32 y) {
-  if (!boid) return;
-
+Boid init_boid(f32 x, f32 y) {
+  Boid boid = {0};
+  
   f32 angle = UNIFORM_AB(0, 2 * (f32)M_PI);
   f32 speed = UNIFORM_AB(V_MIN, V_MAX);
-  boid->position = (Vector2){x, y};
-  boid->velocity = (Vector2){cosf(angle) * speed, sinf(angle) * speed};
-  reset_avgs_boid(boid);
+  boid.position = (Vector2){x, y};
+  boid.velocity = (Vector2){cosf(angle) * speed, sinf(angle) * speed};
+  return boid;
 }
 
 void destroy_boid(Boid* boid) {
@@ -25,7 +19,7 @@ void destroy_boid(Boid* boid) {
 }
 
 void update_boid(Boid* boid) {
-    if (!boid) return; 
+    if (!boid) return;
     update_separation_boid(boid, AVOID_FACTOR);
     update_alignment_boid(boid, MATCHING_FACTOR);
     update_cohesion_boid(boid, CENTERING_FACTOR);

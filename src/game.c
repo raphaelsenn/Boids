@@ -1,7 +1,6 @@
 #include "../include/game.h"
 #include "../include/boids.h"
 #include "../include/config.h"
-#include <unistd.h>
 
 Game* init_game(int rows, int cols) {
   Game* game = (Game*)malloc(sizeof(Game));
