@@ -2,7 +2,7 @@
 #include "../include/boids.h"
 #include "../include/config.h"
 
-Game* init_game(int rows, int cols) {
+Game* init_game() {
   Game* game = (Game*)malloc(sizeof(Game));
   game->boids = init_boids(NUM_BOIDS);
   game->is_paused=false;
